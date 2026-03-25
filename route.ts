@@ -49,10 +49,6 @@ export async function POST(req: Request) {
             data: { action, payload, reasoning },
           };
         },
-        execute: async (params) => {
-          // In a real app, this would update a database or state
-          return { status: 'success', data: params };
-        },
       }),
     },
   });
