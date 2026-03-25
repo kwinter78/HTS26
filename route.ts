@@ -38,19 +38,17 @@ export async function POST(req: Request) {
     tools: {
       update_ui_state: tool({
         description: 'Update the workbench UI with structured strategic data',
-        parameters: z.object({
-          classification: z.string(),
-          why_it_matters: z.string(),
-          audience_interpretation: z.string(),
-          funnel_stage: z.string(),
-          content_format: z.string(),
-          messaging_angle: z.string(),
-          content_brief: z.string(),
-          linkedin_post: z.string(),
-          blog_outline: z.array(z.string()),
-          ctas: z.array(z.string()),
+        inputSchema: z.object({
+          action: z.string(),
+          payload: z.string(),
           reasoning: z.string(),
         }),
+        execute: async ({ action, payload, reasoning }) => {
+          return {
+            status: 'success',
+            data: { action, payload, reasoning },
+          };
+        },
         execute: async (params) => {
           // In a real app, this would update a database or state
           return { status: 'success', data: params };
